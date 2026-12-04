@@ -1,0 +1,9 @@
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") -}}
+{{- $parts := split .Inner "\n%%%\n" -}}
+{{- if gt (len $parts) 1 -}}
+<span class="math-wide">{{- transform.ToMath (trim (index $parts 0) " \n") $opts -}}</span>
+<span class="math-narrow">{{- transform.ToMath (trim (index $parts 1) " \n") $opts -}}</span>
+{{- else -}}
+{{- transform.ToMath .Inner $opts -}}
+{{- end -}}
+{{- .Page.Store.Set "hasMath" true -}}

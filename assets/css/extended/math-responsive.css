@@ -1,0 +1,6 @@
+.math-wide { display: block; }
+.math-narrow { display: none; }
+@media (max-width: 620px) {
+  .math-wide { display: none; }
+  .math-narrow { display: block; }
+}

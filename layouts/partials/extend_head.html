@@ -1,0 +1,4 @@
+{{- $noop := .Content -}}
+{{- if or (.Store.Get "hasMath") (.Param "math") -}}
+<link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}">
+{{- end -}}
