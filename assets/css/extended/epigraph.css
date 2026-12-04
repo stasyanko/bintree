@@ -1,0 +1,63 @@
+/* Epigraph — a short quotation before the article text.
+   Drop this file into  assets/css/extended/  of your Hugo site.
+   PaperMod concatenates every assets/css/extended/*.css after its own styles,
+   so no config change and no template override is needed.
+   Colours use PaperMod variables, so light and dark themes both work. */
+
+.post-content .epigraph {
+    max-width: 34rem;
+    margin: 0 0 2.5rem auto; /* auto on the left pushes the block to the right */
+    padding: 0;
+    border: 0;
+    text-align: right;
+}
+
+.post-content .epigraph .epigraph-text {
+    margin: 0;
+    padding: 0;
+    border: 0; /* cancels the default .md-content blockquote rule */
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    color: var(--primary);
+    text-wrap: balance;
+}
+
+.post-content .epigraph .epigraph-text p {
+    margin: 0;
+}
+
+.post-content .epigraph .epigraph-source {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    font-style: normal;
+    letter-spacing: 0.02em;
+    color: var(--secondary);
+}
+
+/* Optional alignments: {{< epigraph ... align="center" >}} */
+.post-content .epigraph--center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.post-content .epigraph--left {
+    margin-left: 0;
+    margin-right: auto;
+    text-align: left;
+}
+
+/* Small screens: keep the epigraph inside the column. */
+@media (max-width: 600px) {
+    .post-content .epigraph {
+        max-width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .post-content .epigraph .epigraph-text {
+        font-size: 1.1rem;
+    }
+}

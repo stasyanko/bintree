@@ -1,0 +1,25 @@
+{{- /* Epigraph: a short quotation placed before the article text.
+
+     One-line form:
+       {{< epigraph text="Two developers, three OOPs." source="From real life" >}}
+
+     Paired form (markdown inside is allowed):
+       {{< epigraph source="From real life" align="center" >}}
+       Two developers, **three OOPs**.
+       {{< /epigraph >}}
+
+     Parameters:
+       text    - the quotation (optional if you use the paired form)
+       source  - the attribution line, printed with an em dash (optional)
+       align   - right (default) | center | left
+*/ -}}
+{{- $text := .Get "text" | default "" -}}
+{{- $body := or ($text | markdownify) (.Inner | markdownify) -}}
+{{- $source := .Get "source" | default (.Get "author") -}}
+{{- $align := .Get "align" | default "right" -}}
+<figure class="epigraph epigraph--{{ $align }}">
+  <blockquote class="epigraph-text">{{ $body }}</blockquote>
+  {{- with $source }}
+  <figcaption class="epigraph-source">— {{ . }}</figcaption>
+  {{- end }}
+</figure>

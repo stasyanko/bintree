@@ -1,11 +1,11 @@
 ---
 title: "[AI-native OOP] Part 2: The MOBBLOC Principles"
 date: 2026-12-04
-draft: true
+draft: false
 weight: 11
 series: 
   - "AI-native OOP"
-description: "The Four old pillars no longer describe modern OOP properly. The MOBBLOC priciples, introduced in this article for the first time, are supposed to do it better."
+description: "The Four old pillars no longer describe modern OOP properly. The MOBBLOC principles, introduced in this article for the first time, are supposed to do it better."
 tags:
   - OOP
   - AI-Native
@@ -38,6 +38,36 @@ cover:
   relative: true
 slug: "ai-native-oop-part-2-mobbloc"
 ---
+
+{{< epigraph text="Two developers, three OOPs." source="From real life" />}}
+
+At work I used to ask colleagues: what is OOP for? The answers were different every time:
+
+- "A more convenient way to organize code."
+- "Reuse: write a base class once, then inherit from it."
+- "So the team can work in parallel and not touch each other's code."
+- "To model the real world: a dog is a class, a puppy inherits from it."
+- "That is just how we write code here."
+
+There was no shared answer. A survey by Hofmeister, Siegmund and Apel (2018) shows the same picture among the classic authors: each feature is essential for one and non-essential for another.
+
+And these are giants in the OOP world. Alan Kay built Smalltalk. Bjarne Stroustrup created C++. Peter Wegner gave the standard formula "objects + classes + inheritance". The Gang of Four wrote *Design Patterns*, the best-known book about OOP. Even the authors of the languages and the books that made OOP do not agree on what OOP is.
+
+| Feature | Essential (+) | Non-essential (−) |
+| --- | --- | --- |
+| Classes | Wegner | West |
+| Uniformity ("everything is an object") | Kay; Rentsch | Stroustrup |
+| Inheritance | Wegner | Gamma et al. |
+| Messaging | Kay | Wegner |
+| State | Wegner | Cook |
+| Encapsulation | Rentsch | Stefik & Bobrow |
+| Polymorphism | Thomas | Pierce |
+
+Look at the messaging row: for Wegner it is optional, for Kay it is the whole point. There is no agreed definition of OOP, only a shared goal — software that is easy to reuse and to maintain. That is why we start from the goal of the system, not from a list of language features.
+
+**Two developers, three OOPs**. It is about people, but the problem is not in people. OOP has no agreed foundation, so every team builds its own. The MOBBLOC principles were developed for over 5 years to fix exactly this. Here is a simple story about how the old foundation fell behind practice.
+
+{{< figure src="images/00-two-developers-three-oops.webp" width="1600" height="900" alt="Sketch on graph paper: two people look at three different views of OOP." caption="Two developers, three OOPs: classes, inheritance, or messages." loading="lazy" >}}
 
 Imagine that you live in a private house. On paper, your land is exactly 20 acres. But over ten years you became interested in a garden, greenhouses and a small farm. You did not notice how you started to use ten more acres behind the old fence.
 
@@ -819,7 +849,7 @@ For engineers who want to apply this approach in practice, or to use it as a bas
 - **Formulated new fundamental OOP principles called MOBBLOC, based on cybernetics:** _Messaging_, _Objects are Black Boxes_, and the _Law Of Compatibility_ (Ashby's law of requisite variety, applied to compatibility with objects and with the environment).
 - **Reinterpreted the "four pillars of OOP":** encapsulation, abstraction, polymorphism and inheritance are moved from the foundation of OOP to the level of concrete programming mechanisms, next to interfaces, traits, closures, ADTs and message brokers.
 - **Explained why MOBBLOC matters in the AI era:** we showed how the borders of black boxes and message protocols solve the tasks of spec-driven development and the coordination of multi-agent systems.
-- **Laid a mathematical basis for the principles and the limits of their use:** the object is defined as a tuple of "visible contract — hidden engine — boundary", where the engine stays a parameter (a state machine, a pure function, a database, a neural network). We introduced finite classes of distinguishable situations $I_i \cup E_i$ and the set of passive data $M_{\text{passive}}$. State isolation is strengthened by a ban on shared mutable memory. A "correct reaction" includes a safe refusal. A warning about the extremes of _underengineering_ and _overengineering_ is added.
+- **Gave the MOBBLOC principles a mathematical basis** and its limits: an object is a visible contract, a hidden engine and a wall between them; the engine can be anything. Situations form a finite list, only passive data crosses the wall, and a planned "no" is a valid answer.
 - **Showed that MOBBLOC allows many paradigms and works at any scale:** inside a black box there can be any paradigm (from FP and classic OOP with DI to assembly), and the model itself works equally well from the level of objects to the level of microservices.
 
 ## References
@@ -832,3 +862,5 @@ For engineers who want to apply this approach in practice, or to use it as a bas
 6. **Armstrong, J.** (2009). Interview in *Coders at Work* (by Peter Seibel) — on object-oriented state and the "gorilla holding a banana" problem. [John D. Cook's analysis](https://www.johndcook.com/blog/2011-07-19/you-wanted-banana/)
 7. **Ashby, W. R.** (1958). *Requisite Variety and Its Implications for the Control of Complex Systems*. Cybernetica, 1(2), 83–99. — the full formulation of the law of requisite variety.
 8. **Ashby, W. R.** (1956). *An Introduction to Cybernetics* — selected passages: §9/19 (distinguishability is defined by the receiver), §11/11 ("only variety can destroy variety"), §11/13 (variety as the number of distinguishable variants, the example with the photographer and twenty subjects). [Principia Cybernetica / Panarchy](https://www.panarchy.org/ashby/variety.1956.html) — used in the discussion of the LOC principle.
+9. **Johannes C. Hofmeister, Janet Siegmund, Sven Apel** — [*A Brief Survey of Object-Oriented Ideas*](https://dl.gi.de/server/api/core/bitstreams/46e52bab-60ed-4df2-94db-35e06b11f08b/content) (2018)
+
