@@ -1,7 +1,7 @@
 ---
 title: "[AI-native OOP] Part 2: The MOBBLOC Principles"
 date: 2026-12-04
-draft: false
+draft: true
 weight: 11
 series: 
   - "AI-native OOP"
