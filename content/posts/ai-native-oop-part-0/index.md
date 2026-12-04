@@ -146,7 +146,7 @@ Let's just try to look at familiar things from a different angle.
 
 - [x] 🚀 Part 0. The Blueprint
 - [x] 🎯 [Part 1. The True Essence of OOP: Black Boxes and Message Passing]({{< relref "/posts/ai-native-oop-part-1" >}})
-- [ ] ️📦 Part 2. The MOBBLOC Principles
+- [ ] ️📦 [Part 2. The MOBBLOC Principles — The New Foundation of OOP]({{< relref "/posts/ai-native-oop-part-2" >}})
 - [ ] ➡️ Part 3. The Four Types Of OOP
 - [ ] 📋 Part 4. Flow-Bound SDD: The Theory
 - [ ] 🛠️ Part 5. Flow-Bound SDD: Hands-On

@@ -1,7 +1,7 @@
 ---
-title: "[AI-native OOP] Part 2: The MOBBLOC Principles"
+title: "[AI-native OOP] Part 2: The MOBBLOC Principles — The New Foundation of OOP"
 date: 2026-12-04
-draft: true
+draft: false
 weight: 11
 series: 
   - "AI-native OOP"
@@ -50,6 +50,8 @@ At work I used to ask colleagues: what is OOP for? The answers were different ev
 - "That is just how we write code here."
 
 There was no shared answer. A survey by Hofmeister, Siegmund and Apel (2018) shows the same picture among the classic authors: each feature is essential for one and non-essential for another.
+
+{{< figure src="images/100-oop-giants-argue-on-oop-main-principle.webp" width="1600" height="900" alt="Sketch on graph paper: five Greek statues pull ropes labeled Classes, Messaging, Inheritance, Polymorphism, and Encapsulation in opposite directions, cracking a central black cube labeled OOP." caption="Five pillars, one cracking box: every school pulls OOP toward its own favourite mechanism." loading="lazy" >}}
 
 And these are giants in the OOP world. Alan Kay built Smalltalk. Bjarne Stroustrup created C++. Peter Wegner gave the standard formula "objects + classes + inheritance". The Gang of Four wrote *Design Patterns*, the best-known book about OOP. Even the authors of the languages and the books that made OOP do not agree on what OOP is.
 
@@ -103,7 +105,7 @@ Relational databases have Codd's relational algebra. Functional programming has 
 
 But OOP has no single scientific theory. Instead of one theory, it has a patchwork of "four pillars". On closer look, these pillars are not one system. They are a cargo cult of engineering mechanisms: people copy useful habits, but there is no scientific reason behind them.
 
-In part one we made three important steps:
+In [part one]({{< relref "/posts/ai-native-oop-part-1" >}}) we made three important steps:
 
 1. We defined the main goal of OOP again. It is not the vague "managing complexity". It is **designing, building and evolving complex systems**.
 2. We found the scientific foundation of OOP: **cybernetics**, the science of control, communication and feedback in complex systems.
@@ -372,7 +374,7 @@ The Unix philosophy proves one thing: loose coupling and strict message interfac
 
 ### OBB — Objects are Black Boxes (black box theory)
 
-The concept of a **black box** is one of the cornerstones of cybernetics. W. Ross Ashby developed it in detail in his book _An Introduction to Cybernetics_ (1956). In classic science, a "black box" is a model of a system whose internal structure is either unknown or deliberately left out, because it is too complex to analyse directly. The researcher and the other parts of the system interact with it only at the boundary of **inputs** and **outputs**.
+The concept of a **[black box]({{< relref "/posts/ai-native-oop-part-1#black-boxes-and-oop" >}})** is one of the cornerstones of cybernetics. W. Ross Ashby developed it in detail in his book _An Introduction to Cybernetics_ (1956). In classic science, a "black box" is a model of a system whose internal structure is either unknown or deliberately left out, because it is too complex to analyse directly. The researcher and the other parts of the system interact with it only at the boundary of **inputs** and **outputs**.
 
 In software development this is not just a syntax rule like "hide the fields with the word `private`". It is a fundamental law of how complex systems work: while an object stays a black box, its internal evolution does not break the rest of the system.
 
