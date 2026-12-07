@@ -49,7 +49,13 @@ At work I used to ask colleagues: what is OOP for? The answers were different ev
 - "To model the real world: a dog is a class, a puppy inherits from it."
 - "That is just how we write code here."
 
-There was no shared answer. A survey by Hofmeister, Siegmund and Apel (2018) shows the same picture among the classic authors: each feature is essential for one and non-essential for another.
+There was no shared answer.
+
+And these guys are strong engineers.
+It's not about them.
+It's about something else.
+
+A survey by Hofmeister, Siegmund and Apel (2018) shows the same picture among the classic authors: each feature is essential for one and non-essential for another.
 
 {{< figure src="images/100-oop-giants-argue-on-oop-main-principle.webp" width="1600" height="900" alt="Sketch on graph paper: five Greek statues pull ropes labeled Classes, Messaging, Inheritance, Polymorphism, and Encapsulation in opposite directions, cracking a central black cube labeled OOP." caption="Five pillars, one cracking box: every school pulls OOP toward its own favourite mechanism." loading="lazy" >}}
 
@@ -83,7 +89,7 @@ For decades, classic textbooks kept OOP inside a small fence: the four pillars o
 - **Many paradigms inside objects:** even in classic Java, C# or Python, methods already contain a **functional style** (lambdas, `Stream API`, `LINQ`, `map/filter`, immutable `record`s) and **procedural code** (simple scripts and loops). Developers mix paradigms inside objects, but "on paper" the project is still called strictly object-oriented.
 - **Microservices and actor systems (like Erlang/Elixir)** turned a whole process or service into one independent "object". It has its own database and sends messages over the network. There is no virtual method table and no inheritance at all.
 
-The real "land" of OOP already covers all 30 acres. The textbooks still redraw the old fence of 20 acres. **It is time to make reality legal and write down a new theoretical foundation for OOP.**
+The real "land" of OOP already covers all 30 acres. The textbooks still redraw the old fence of 20 acres. **It is time to make the new reality legal and write down a new theoretical foundation for OOP.**
 
 {{< figure src="images/01-land-fence.webp" width="1600" height="900" alt="Plan sketch of two nested rectangles: a small fenced plot with a house, and a wider plot with greenhouses beyond the dashed old fence." caption="The papers say twenty acres. The land you actually use is thirty." loading="lazy" >}}
 
@@ -491,6 +497,24 @@ When a paradigm is built on clear goals (creating complex systems) and scientifi
 
 A whole article in this series will be about the types of OOP based on the MOBBLOC principles. A small spoiler: even C is object-oriented.
 
+### Is this Alan Kay's OOP?
+
+Partly, but not exactly. MOBBLOC grows out of Kay's ideas and formalises them with cybernetics. In a few key points it leaves his model on purpose.
+
+**What we share with Kay:**
+
+- **Messages and isolation.** Objects are like living cells: they hide their internal state and exchange messages. This is the Smalltalk-80 picture, and it is our principle M.
+- **Classes and inheritance are not in the center.** For Kay, "the big idea is messaging". We do the same when we move classes and inheritance down to the level of mechanisms.
+- **Any scale.** Kay's idea that an object can be a whole computer on a network is the direct ancestor of our micro, macro and mega levels.
+
+**Where we differ:**
+
+- **Not everything is an object.** In Smalltalk everything is an object: numbers, strings, even `true` and `false`. The OCM model rejects this on purpose: active black boxes (objects) are separated from passive white boxes (components and messages).
+- **Cybernetics instead of biology.** Kay's picture came from biology: cells and their metabolism. MOBBLOC stands on cybernetics, and adds the LOC principle: the object must have a planned answer for the signals of its environment — timeouts, OS signals, out of memory. Kay's definition has no such requirement.
+- **A contract for checking, not for exploring.** In Smalltalk the boundary exists so that a person can explore a live system. Here the boundary is a written contract: an AI can write the inside, and a validator can check it from the outside.
+
+So MOBBLOC returns to the message-passing branch that the industry dropped when it chose C++ and Java, removes the "everything is an object" purism, and adds the laws of cybernetics.
+
 ### Why these principles matter in the AI era
 
 You may have a question: why return to the cybernetics of the 1950s and rethink OOP exactly now, when neural networks write code themselves?
@@ -798,7 +822,7 @@ A reader may fairly note: _"If anything can be inside a black box, and outside t
 The difference is fundamental, and it lies in the cybernetic nature of the entity.
 
 1. **An active regulator versus a passive calculator.** A module is a way to group code. It describes where the functions live. But by itself it does not describe who owns the state and who assigns the reaction. An object in MOBBLOC is an **active cybernetic agent**. When it receives a message, it decides itself how to process it: put it in a queue, change its internal state, refuse, or delegate. It controls its own reaction and its own resources, even if it is created and destroyed from outside.
-2. **Monopoly on state (State Ownership).** A module by itself does not forbid shared memory: in C it can easily have static state, and that is exactly why an `opaque pointer` is needed there. The difference is not in having memory, but in the requirement: MOBBLOC makes state isolation a mandatory principle, not a lucky accident. An object in MOBBLOC has a unique identity and _exclusively owns_ its mutable state. This is $Q_i$ in our definition. Nobody from outside can change it without sending a message, which the object processes by its own internal rules.
+2. **Monopoly on state (State Ownership).** A module by itself does not forbid shared memory: in C it can easily have static state, and that is exactly why an `opaque pointer` is needed there. The difference is not in having memory, but in the requirement: MOBBLOC makes state isolation a mandatory principle, not a lucky accident. An object in MOBBLOC has a unique identity and _exclusively owns_ its mutable state. Nothing from outside can change it without sending a message, which the object processes by its own internal rules.
 3. **A stimulus versus a call.** A function call passes control: the calling side dictates the flow of execution. Messaging in MOBBLOC is a **stimulus**. The sender starts the interaction, but the receiver encapsulates not only data, but also the _policy of reaction_ to that stimulus. This is about the role, not the syntax: a method call is also a message, if the receiver defines the reaction itself and does not give out its state.
 4. **One principle for any scale.** "Ports and Adapters" is a macro-level pattern for application boundaries. MOBBLOC is a universal law that works at any scale: from an `opaque pointer` in C to an actor in Erlang and to a whole microservice in Kubernetes.
 
@@ -810,13 +834,13 @@ Any theory is dangerous if you apply it without a sense of measure. The Law of C
 
 ### Two extremes in compatibility
 
-The first extreme is **too little variety (Underengineering)**. Here the architect saves effort on the protocol and on handling states: "This is a simple script, let us make one `is_ok` flag and one common `catch (Exception)`." The code becomes brittle, like a cast-iron rail. As soon as the business requirements grow, or an external API starts to return a new type of error, the whole system falls apart. The reason: the variety of its reactions $V(R_i)$ is smaller than the variety of real distinguishable situations $V(I_i \cup E_i)$.
+The first extreme is **too little variety (Underengineering)**. Here the architect saves effort on the protocol and on handling states: "This is a simple script, let us make one `is_ok` flag and one common `catch (Exception)`." The code becomes brittle, like a cast-iron rail. As soon as the business requirements grow, or an external API starts to return a new type of error, the whole system falls apart. The reason: the variety of its reactions is smaller than the variety of real distinguishable situations.
 
-The second extreme is **too much variety (Overengineering)**. After reading popular books about OOP and patterns, a developer starts to build spaceships for the future: dozens of abstract factories, interfaces with a single implementation, universal event buses and mapping layers, where one simple function would be enough. They add reactions for every hypothetical scenario that may never happen, and they inflate the protocol $I_i$ with classes that the domain never produces. Formally, the law of compatibility does not forbid this: it sets the lower bound of variety, and the upper bound is a question of engineering judgement.
+The second extreme is **too much variety (Overengineering)**. After reading popular books about OOP and patterns, a developer starts to build spaceships for the future: dozens of abstract factories, interfaces with a single implementation, universal event buses and mapping layers, where one simple function would be enough. They add reactions for every hypothetical scenario that may never happen, and they inflate the protocol classes that the domain never produces. Formally, the law of compatibility does not forbid this: it sets the lower bound of variety, and the upper bound is a question of engineering judgement.
 
 Where is the mistake? In the fact that a large number of abstractions sharply increases the complexity of managing *the code base itself*. The team starts to spend 80% of its time pushing one new field through seven layers of wrappers. The balance is this: the variety of your system must match the **real, not imagined** variety of the tasks of the domain and the environment.
 
-{{< figure src="images/24-under-over-balance.webp" width="1600" height="900" alt="A balance scale with one lonely cube on the raised left pan and an overloaded stack of cubes on the sinking right pan; the blue beam shows the level mark." caption="Too little variety breaks the system; too much variety breaks the team." loading="lazy" >}}
+{{< figure src="images/23-over-and-underengineering.webp" width="1600" height="900" alt="A balance scale with one lonely cube on the raised left pan and an overloaded stack of cubes on the sinking right pan; the blue beam shows the level mark." caption="Too little variety breaks the system; too much variety breaks the team." loading="lazy" >}}
 
 ### What comes next?
 
