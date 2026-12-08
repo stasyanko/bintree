@@ -332,7 +332,7 @@ Everything inside the box can interact in any way. But only messages, immutable 
 
 Based on cybernetics and the OCM model, we can now formulate a new system of fundamental OOP principles. Its name is **MOBBLOC**.
 
-Before we list the principles, let us fix the logic that produces them. It has four steps:
+Before we list the principles, let us write down the logic that produces them. It has four steps:
 
 1. **What OOP is for:** its main task is **designing, building and evolving complex systems**.
 2. The science that solves this task best — that is, describes control, communication and interaction in complex systems, and stands closest to engineering — is **cybernetics**.
