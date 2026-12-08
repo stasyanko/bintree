@@ -41,7 +41,7 @@ slug: "ai-native-oop-part-2-mobbloc"
 
 {{< epigraph text="Two developers, three OOPs." source="From real life" />}}
 
-At work I used to ask colleagues: what is OOP for? The answers were different every time:
+For years I could not give a clear answer to one simple question myself: what is OOP for? And every answer I heard around me was different:
 
 - "A more convenient way to organize code."
 - "Reuse: write a base class once, then inherit from it."
@@ -51,11 +51,9 @@ At work I used to ask colleagues: what is OOP for? The answers were different ev
 
 There was no shared answer.
 
-And these guys are strong engineers.
-It's not about them.
-It's about something else.
+It is tempting to blame ourselves: we should have read more. But the same disagreement exists one level up, among the people who created OOP.
 
-A survey by Hofmeister, Siegmund and Apel (2018) shows the same picture among the classic authors: each feature is essential for one and non-essential for another.
+In 2018 Hofmeister and his co-authors compared the standard definitions of OOP feature by feature. In every row, one author calls the feature essential and another calls it optional.
 
 {{< figure src="images/100-oop-giants-argue-on-oop-main-principle.webp" width="1600" height="900" alt="Sketch on graph paper: five Greek statues pull ropes labeled Classes, Messaging, Inheritance, Polymorphism, and Encapsulation in opposite directions, cracking a central black cube labeled OOP." caption="Five pillars, one cracking box: every school pulls OOP toward its own favourite mechanism." loading="lazy" >}}
 
@@ -73,9 +71,15 @@ And these are giants in the OOP world. Alan Kay built Smalltalk. Bjarne Stroustr
 
 Look at the messaging row: for Wegner it is optional, for Kay it is the whole point. There is no agreed definition of OOP, only a shared goal — software that is easy to reuse and to maintain. That is why we start from the goal of the system, not from a list of language features.
 
-**Two developers, three OOPs**. It is about people, but the problem is not in people. OOP has no agreed foundation, so every team builds its own. The MOBBLOC principles were developed for over 5 years to fix exactly this. Here is a simple story about how the old foundation fell behind practice.
+**Two developers, three OOPs**. It is about people, but the problem is not in people. OOP has no agreed foundation, so every team builds its own.
+
+>**The MOBBLOC principles were developed for over 5 years to fix exactly this.**
 
 {{< figure src="images/00-two-developers-three-oops.webp" width="1600" height="900" alt="Sketch on graph paper: two people look at three different views of OOP." caption="Two developers, three OOPs: classes, inheritance, or messages." loading="lazy" >}}
+
+On paper we still have only the four pillars. Real practice has changed and grown far beyond them.
+
+Here is a simple story about how the old foundation fell behind practice.
 
 Imagine that you live in a private house. On paper, your land is exactly 20 acres. But over ten years you became interested in a garden, greenhouses and a small farm. You did not notice how you started to use ten more acres behind the old fence.
 
