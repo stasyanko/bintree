@@ -200,11 +200,11 @@ In this triad, each entity has its own strict role:
 
 For example, in Java, C# or TypeScript, both a component and a message can be written as classes, `record` types or DTOs. Technically they are ordinary objects in memory. But as long as they stay fully transparent data structures, in the OCM model they are still "white boxes".
 
-So the entities of an object-oriented system have this semantics:
+So the entities of an object-oriented system have the following semantics:
 
-**Object** — black box
-**Component** — white box
-**Message** — white box
+* **Object** — black box
+* **Component** — white box
+* **Message** — white box
 
 {{< figure src="images/05-ocm-triad.webp" width="1600" height="900" alt="Three simple shapes in a row: a closed cube with a slot, an open tray with small parts, and a blue open envelope." caption="The object is closed. The component and the message are open." loading="lazy" >}}
 
