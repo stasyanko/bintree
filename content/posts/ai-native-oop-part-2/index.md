@@ -81,7 +81,7 @@ On paper we still have only the four pillars. Real practice has changed and grow
 
 Here is a simple story about how the old foundation fell behind practice.
 
-Imagine that you live in a private house. On paper, your land is exactly 20 acres. But over ten years you became interested in a garden, greenhouses and a small farm. You did not notice how you started to use ten more acres behind the old fence.
+Imagine that you live in your own house. On paper, your land is exactly 20 acres. But over ten years you became interested in a garden, greenhouses and a small farm. You did not notice how you started to use ten more acres behind the old fence.
 
 In reality, your land is now 30 acres. At some point you must go to the local office, make the real borders legal, and update the papers to match what already exists on the ground.
 
@@ -159,7 +159,7 @@ Today we are exactly **in the crisis stage**. There are too many anomalies to ig
 
 {{< figure src="images/03-kuhn-steps.webp" width="1600" height="900" alt="Five plain blocks as a rising staircase; the last two are cracked and broken, and the next step is only a blue dashed outline." caption="Normal science, then anomalies, then crisis. The next step is not built yet." loading="lazy" >}}
 
-The next step by Kuhn is a **scientific revolution** and a paradigm shift. The **MOBBLOC** principles are formulated for this shift. Their job is to replace the four famous pillars in the foundation of OOP and to put cybernetics there as its scientific base.
+The next step according to Kuhn is a **scientific revolution** and a paradigm shift. The **MOBBLOC** principles are formulated for this shift. Their job is to replace the four famous pillars in the foundation of OOP and to put cybernetics there as its scientific base.
 
 ### Agreeing on terms
 
@@ -210,7 +210,7 @@ So the entities of an object-oriented system have the following semantics:
 
 ### The boundary rule: data by value, objects by handle
 
-Here we must fix one condition. Without it, the whole OCM model falls apart. **A "white box" means "transparent for reading", but not "open for writing".**
+Here we must state one condition. Without it, the whole OCM model falls apart. **A "white box" means "transparent for reading", but not "open for writing".**
 
 A component or a message that crosses the boundary of a black box must be **immutable**, or it must be passed **by value / as a deep copy**. A mutable component must not leave the borders of its own black box.
 
@@ -240,7 +240,7 @@ To make the OCM model concrete, let us look at something almost every programmer
 
 Where is the object here, where is the component, and where is the message?
 
-Many people will say by habit: "A file is an object, it has `read()` and `write()` methods." From the point of view of cybernetics, this is wrong. The file itself on the disk is a set of marked blocks on an SSD, or a data structure in the file system. It does nothing by itself. It cannot decide who gets access, when to flush a buffer to disk, or how to update an index descriptor (`inode`).
+Many people will say out of habit: "A file is an object, it has `read()` and `write()` methods." From the point of view of cybernetics, this is wrong. The file itself on the disk is a set of marked blocks on an SSD, or a data structure in the file system. It does nothing by itself. It cannot decide who gets access, when to flush a buffer to disk, or how to update an index descriptor (`inode`).
 
 * **Component:** what really crosses the boundary — the path to the file, the buffer of bytes, a snapshot of metadata that was given out. This is passive data, a "white box". The file itself is not given out: it lives inside the black box of the OS and is part of its hidden state.
 * **Object:** the operating system (more precisely, the VFS subsystem and the file system driver in the kernel). It is the black box that owns state (tables of open descriptors, the page cache, locks) and implements complex behaviour.
@@ -354,7 +354,7 @@ Now let us look at each of them in detail.
 
 In cybernetics, control is impossible without communication. From Wiener's definition of cybernetics — the science of control and communication in the animal and the machine — we get a direct engineering conclusion: **you can coordinate the work of another part of the system only by sending it information**, not by reaching into its structure. In programming, this idea lives in the concept of **message passing**.
 
-In theory, **_message passing_** means that you refuse to touch someone else's state directly. The sender does not put its hands into the receiver's memory and does not call the receiver's internal routines blindly. It forms a discrete signal (a message) and sends it to the receiver. The receiver itself decides how and when to process that signal.
+In theory, **_message passing_** means that you refuse to touch someone else's state directly. The sender does not reach directly into the receiver's memory and does not call the receiver's internal routines blindly. It forms a discrete signal (a message) and sends it to the receiver. The receiver itself decides how and when to process that signal.
 
 Perhaps the clearest and most time-tested example of message passing in the real world is **Linux**. Its whole ecosystem inherited the famous **Unix philosophy**, formulated by Douglas McIlroy back in the 1970s. Its essence is three simple rules:
 
@@ -523,7 +523,7 @@ So MOBBLOC returns to the message-passing branch that the industry dropped when 
 
 You may have a question: why return to the cybernetics of the 1950s and rethink OOP exactly now, when neural networks write code themselves?
 
-Today the role of the developer is shifting. Because of AI, we less and less often need to write the implementation of every single function by hand. The main job becomes **designing the whole system** and setting clear borders for its parts.
+Today the role of the developer is shifting. Because of AI, we increasingly rarely need to write the implementation of every single function by hand. The main job becomes **designing the whole system** and setting clear borders for its parts.
 
 And here the main gap of the old approach becomes visible: in classic OOP, building and evolving complex systems is not even stated as the main goal. And the famous "four pillars", as we already found out, are only local programming mechanisms. They give no principles for building large systems, and that is exactly what we need in the AI era. The MOBBLOC principles close this gap.
 
@@ -811,7 +811,7 @@ Finally, MOBBLOC has the property of **multi-level scalability**. You, as the ar
 * **Macro level (architecture of a monolith):** a large domain module, or a Bounded Context in the terms of Domain-Driven Design (DDD). Inside it, dozens of classes may work closely with one database. But with the outside world the module works through a clear protocol of commands and domain events.
 * **Mega level (a distributed system):** a whole microservice, a cluster, or an external platform. Messages travel over the network through HTTP, gRPC or broker queues. But each microservice works as a black box and starts its behaviour only through the messages that arrive.
 
-{{< figure src="images/23-scale-levels.webp" width="1600" height="900" alt="Three closed cubes of growing size on one blue ground plane: a tiny one on a bench, a module block, and a plant block with a tank; identical envelopes fly between them." caption="The same three laws hold at micro, macro and mega scale." loading="lazy" >}}
+{{< figure src="images/24-same-principles-three-scales.webp" width="1600" height="900" alt="Sketch on graph paper: three identical pairs of black cubes connected by blue arrows, with architectural scale bars below them labeled 1:1 (Class / Struct), 1:100 (Module), and 1:10 000 (Service)." caption="Only the scale changes. The black boxes, the messages, and the law of compatibility are the same." loading="lazy" >}}
 
 | Scale level | What is the "black box" (Object) | What is the "white box" (Message / Component) | Examples of isolation mechanisms |
 | :--- | :--- | :--- | :--- |
@@ -834,7 +834,7 @@ So MOBBLOC is not just a "good practice for organising code". It is a return to 
 
 ## A warning about extremes, and what comes next
 
-Any theory is dangerous if you apply it without a sense of measure. The Law of Compatibility in MOBBLOC is no exception. It has two traps, and engineers and other specialists who apply it can fall into both.
+Any theory is dangerous if you apply it without moderation. The Law of Compatibility in MOBBLOC is no exception. It has two traps, and engineers and other specialists who apply it can fall into both.
 
 ### Two extremes in compatibility
 
@@ -875,7 +875,7 @@ For engineers who want to apply this approach in practice, or to use it as a bas
 
 - **Showed that OOP is in the crisis stage, using Thomas Kuhn's scale:** we explained why classic inheritance hierarchies and the dogmas of the 1990s no longer describe the reality of Go, microservices and AI agents.
 - **Introduced a common vocabulary:** the levels _Paradigm → Principle → Mechanism_ are clearly separated, and the main goal of OOP is tied to building complex systems.
-- **Proposed the OCM triad (Object, Component, Message):** the dogma "everything must be an object" is removed. We showed how separating active black boxes from passive data (white boxes) solves the problem of "islands of state". The boundary rule is fixed separately: passive data leaves the box immutable or as a copy by value, and neighbouring objects travel only as opaque handles.
+- **Proposed the OCM triad (Object, Component, Message):** the dogma "everything must be an object" is removed. We showed how separating active black boxes from passive data (white boxes) solves the problem of "islands of state". The boundary rule is stated separately: passive data leaves the box immutable or as a copy by value, and neighbouring objects travel only as opaque handles.
 - **Formulated new fundamental OOP principles called MOBBLOC, based on cybernetics:** _Messaging_, _Objects are Black Boxes_, and the _Law Of Compatibility_ (Ashby's law of requisite variety, applied to compatibility with objects and with the environment).
 - **Reinterpreted the "four pillars of OOP":** encapsulation, abstraction, polymorphism and inheritance are moved from the foundation of OOP to the level of concrete programming mechanisms, next to interfaces, traits, closures, ADTs and message brokers.
 - **Explained why MOBBLOC matters in the AI era:** we showed how the borders of black boxes and message protocols solve the tasks of spec-driven development and the coordination of multi-agent systems.
