@@ -819,18 +819,33 @@ Finally, MOBBLOC has the property of **multi-level scalability**. You, as the ar
 | **Macro level** | A domain module, a Bounded Context (DDD) | Internal commands, domain events, ports | Facades, packages, module boundaries, in-memory event buses |
 | **Mega level** | A microservice, a subsystem, an AI agent | HTTP/gRPC requests, Protobuf, JSON events | Containers, network boundaries, API gateways, message brokers |
 
-### How MOBBLOC differs from modular programming or "Ports and Adapters"
+### How MOBBLOC differs from SOLID, GRASP, modular programming, and "Ports and Adapters"
 
-A reader may fairly note: _"If anything can be inside a black box, and outside there is only a message contract, how is this different from ordinary modular programming in C, or from hexagonal architecture?"_
+The industry already has well-known Object-Oriented Design (OOD) guidelines—most notably **SOLID** and **GRASP**—as well as architectural patterns like modular programming and hexagonal architecture ("Ports and Adapters"). MOBBLOC does not throw them away; it operates at a different level.
 
-The difference is fundamental, and it lies in the cybernetic nature of the entity.
+* **SOLID** is a set of rules for managing class and module dependencies inside a codebase. It is strictly a programmer's tool: a system analyst has no use for Liskov Substitution or Interface Segregation when writing product requirements.
+* **GRASP** offers helpful design heuristics (*Information Expert*, *Low Coupling*, *High Cohesion*), but they remain informal rules of thumb rather than a testable model of system boundaries.
+* **MOBBLOC** shifts OOP from language syntax back to **Object-Oriented and System Design (OOD)** grounded in cybernetics. It does not dictate how classes are wired inside a box. Instead, it defines the boundaries, message protocols, and environmental resilience of black boxes at any scale—giving system analysts, architects, developers, and AI agents one unambiguous design language before a single line of code is written.
 
-1. **An active regulator versus a passive calculator.** A module is a way to group code. It describes where the functions live. But by itself it does not describe who owns the state and who assigns the reaction. An object in MOBBLOC is an **active cybernetic agent**. When it receives a message, it decides itself how to process it: put it in a queue, change its internal state, refuse, or delegate. It controls its own reaction and its own resources, even if it is created and destroyed from outside.
-2. **Monopoly on state (State Ownership).** A module by itself does not forbid shared memory: in C it can easily have static state, and that is exactly why an `opaque pointer` is needed there. The difference is not in having memory, but in the requirement: MOBBLOC makes state isolation a mandatory principle, not a lucky accident. An object in MOBBLOC has a unique identity and _exclusively owns_ its mutable state. Nothing from outside can change it without sending a message, which the object processes by its own internal rules.
-3. **A stimulus versus a call.** A function call passes control: the calling side dictates the flow of execution. Messaging in MOBBLOC is a **stimulus**. The sender starts the interaction, but the receiver encapsulates not only data, but also the _policy of reaction_ to that stimulus. This is about the role, not the syntax: a method call is also a message, if the receiver defines the reaction itself and does not give out its state.
-4. **One principle for any scale.** "Ports and Adapters" is a macro-level pattern for application boundaries. MOBBLOC is a universal law that works at any scale: from an `opaque pointer` in C to an actor in Erlang and to a whole microservice in Kubernetes.
+| Criterion | SOLID (R. Martin) | GRASP (C. Larman) | MOBBLOC |
+| :--- | :--- | :--- | :--- |
+| **Core nature** | Rules for wiring classes and dependencies | Heuristics for assigning responsibilities | Cybernetic design principles for complex systems |
+| **Foundation** | Engineering experience of the 1990s (Simula / C++ / Java) | Cognitive heuristics and design patterns | Cybernetics (Wiener, Ashby: black boxes and requisite variety) |
+| **Scope** | Mostly code and module level (inside one codebase) | Micro and partly macro level (objects and modules) | Any scale: from a function or class to microservices, AI agents, and business units |
+| **Audience** | Programmers | Architects and programmers | System analysts, architects, developers, and AI agents |
+| **Runtime environment** | Outside its scope | Outside its scope | Built into the foundation (LOC: timeouts, `SIGTERM`, failures) |
+| **Fit for AI / SDD** | Focuses on internal class and module wiring | Informal advice without testable boundary contracts | Explicit black-box boundaries, message contracts, and environmental reactions |
 
-So MOBBLOC is not just a "good practice for organising code". It is a return to the original, biological and cybernetic essence of object-oriented programming: a system as a network of autonomous black boxes that interact through messages.
+A reader may fairly ask: *"If anything can be inside a black box, and outside there is only a message contract, how is this different from ordinary modular programming in C, or from 'Ports and Adapters'?"*
+
+The difference is fundamental, and it lies in the cybernetic nature of the entity:
+
+1. **An active regulator versus a passive calculator.** A module is a way to group code; it describes where functions live, not who owns the state or chooses the reaction. An object in MOBBLOC is an **active cybernetic agent**. When it receives a message, it decides how to handle it: queue it, update internal state, refuse, or delegate. It controls its own reaction and resources.
+2. **State ownership.** A module by itself does not forbid shared static state. MOBBLOC makes state isolation a mandatory principle, not a lucky accident. An object has a unique identity and *exclusively owns* its mutable state; nothing outside can modify it without sending a message.
+3. **A stimulus versus a call.** A function call passes control: the caller dictates the flow of execution. Messaging in MOBBLOC is a **stimulus**. The sender initiates the interaction, while the receiver encapsulates both data and the *policy of reaction* to that stimulus. This is about role, not syntax: a method call is also a message when the receiver owns its reaction and never leaks its state.
+4. **One principle at every scale.** "Ports and Adapters" is a macro-level pattern for application boundaries. MOBBLOC is a universal design principle that holds at every scale: from an `opaque pointer` in C to an actor in Erlang and a microservice in Kubernetes.
+
+So MOBBLOC is not just a "good practice for organising code". It is a return to the original cybernetic essence of object-oriented programming: a system as a network of autonomous black boxes interacting through messages.
 
 ## A warning about extremes, and what comes next
 
