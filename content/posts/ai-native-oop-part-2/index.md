@@ -39,7 +39,7 @@ cover:
 slug: "ai-native-oop-part-2-mobbloc"
 ---
 
-{{< epigraph text="Two developers, three OOPs." source="From real life" />}}
+{{< epigraph text="Two developers, three OOPs." source="From personal experience" />}}
 
 For years I could not give a clear answer to one simple question myself: what is OOP for? And every answer I heard around me was different:
 
@@ -71,9 +71,9 @@ And these are giants in the OOP world. Alan Kay built Smalltalk. Bjarne Stroustr
 
 Look at the messaging row: for Wegner it is optional, for Kay it is the whole point. There is no agreed definition of OOP, only a shared goal — software that is easy to reuse and to maintain. That is why we start from the goal of the system, not from a list of language features.
 
-**Two developers, three OOPs**. It is about people, but the problem is not in people. OOP has no agreed foundation, so every team builds its own.
+**Two developers, three OOPs**. It sounds like a people problem, but it isn’t. OOP has no agreed foundation, so every team builds its own.
 
->**The MOBBLOC principles were developed for over 5 years to fix exactly this.**
+> **It took over five years to develop the MOBBLOC principles to fix exactly this.**
 
 {{< figure src="images/00-two-developers-three-oops.webp" width="1600" height="900" alt="Sketch on graph paper: two people look at three different views of OOP." caption="Two developers, three OOPs: classes, inheritance, or messages." loading="lazy" >}}
 
@@ -99,7 +99,7 @@ The real "land" of OOP already covers all 30 acres. The textbooks still redraw t
 
 But first we need to understand where exactly we are, and which stage of development OOP is in. Thomas Kuhn will help us here.
 
-In 1962, the physicist and historian of science Thomas Kuhn published a book that changed our view of how knowledge grows. In "The Structure of Scientific Revolutions" he showed that science does not grow smoothly, by simply adding new facts to a common pile. It moves in jumps, through crises and **paradigm shifts**.
+In 1962, the physicist and historian of science Thomas Kuhn published a book that changed our view of how knowledge grows. In *The Structure of Scientific Revolutions* he showed that science does not grow smoothly, by simply adding new facts to a common pile. It moves in jumps, through crises and **paradigm shifts**.
 
 First, an old model of the world works well for decades. Then anomalies start to collect at its borders. An anomaly is a fact that the model cannot explain and cannot fix. When there are too many anomalies, a crisis begins, and a new, deeper paradigm replaces the old picture of the world.
 
@@ -113,9 +113,9 @@ OOP works in much the same way. Today the four pillars are a set of practical en
 
 Relational databases have Codd's relational algebra. Functional programming has Church's lambda calculus.
 
-But OOP has no single scientific theory. Instead of one theory, it has a patchwork of "four pillars". On closer look, these pillars are not one system. They are a cargo cult of engineering mechanisms: people copy useful habits, but there is no scientific reason behind them.
+But OOP has no single scientific theory. Instead of one theory, it has a patchwork of "four pillars". On a closer look, these pillars are not one system. They are a cargo cult of engineering mechanisms: people copy useful habits, but there is no scientific reason behind them.
 
-In [part one]({{< relref "/posts/ai-native-oop-part-1" >}}) we made three important steps:
+In [part one]({{< relref "/posts/ai-native-oop-part-1" >}}) we took three important steps:
 
 1. We defined the main goal of OOP again. It is not the vague "managing complexity". It is **designing, building and evolving complex systems**.
 2. We found the scientific foundation of OOP: **cybernetics**, the science of control, communication and feedback in complex systems.
@@ -123,11 +123,11 @@ In [part one]({{< relref "/posts/ai-native-oop-part-1" >}}) we made three import
 
 Now it is time to move from criticism to construction.
 
-In this article we build a complete system of principles called **MOBBLOC**, based on cybernetics. It will serve as a new foundation for OOP. It will also help system analysts, architects and programmers to build better systems and to write technical requirements in the AI era.
+In this article we build a complete system of principles called **MOBBLOC**, based on cybernetics. It will serve as a new foundation for OOP. It will also help system analysts, architects and programmers to build better systems and to write technical spec in the AI era.
 
 ## Paradigm shift and a common vocabulary
 
-### Where we are: five stages of OOP by Thomas Kuhn
+### Where we are: five stages of OOP according to Thomas Kuhn
 
 Before we rewrite the theory of object-oriented programming, it helps to know where we are in its development. Kuhn's scale fits well here. It works like a navigator in the fog of industry debates. This is how OOP has developed from the very beginning:
 
@@ -163,7 +163,7 @@ The next step by Kuhn is a **scientific revolution** and a paradigm shift. The *
 
 ### Agreeing on terms
 
-Most debates about OOP end with nothing, for one simple reason: the people in the debate never agreed on terms. Let us fix that and speak the same language. Here are three basic concepts:
+Most debates about OOP go nowhere, for one simple reason: the people in the debate never agreed on terms. Let us fix that and speak the same language. Here are three basic concepts:
 
 * **Paradigm** — a set of unique principles that solve a certain set of tasks. For OOP, the task is to design, build and evolve complex systems. The principles that solve this task are formulated in this article.
 * **Principle** — a fundamental law, or a statement about what exists inside the paradigm. A principle does not depend on the programming language. It stays true in C, in Java and in a microservice, if we speak about OOP and about building complex systems.
@@ -246,7 +246,7 @@ Many people will say by habit: "A file is an object, it has `read()` and `write(
 * **Object:** the operating system (more precisely, the VFS subsystem and the file system driver in the kernel). It is the black box that owns state (tables of open descriptors, the page cache, locks) and implements complex behaviour.
 * **Messages:** system calls (`open`, `read`, `write`, `close`) that a program sends to the kernel across the boundary between user space and kernel space.
 
-You do not put your hands into the internal structures of the Linux kernel to move a disk head or to mark a cache page as dirty. You send the black box (the OS) a transparent message (a `syscall`) with a component (a data buffer or a path). The kernel itself decides how to process this signal and which return code to send back.
+You do not reach directly into the internal structures of the Linux kernel to move a disk head or to mark a cache page as dirty. You send the black box (the OS) a transparent message (a `syscall`) with a component (a data buffer or a path). The kernel itself decides how to process this signal and which return code to send back.
 
 {{< figure src="images/09-file-syscall.webp" width="1600" height="900" alt="Section through a wall: a desk block on the user side, a kernel block with a disk circle on the other, and a blue envelope in the hatch." caption="A system call is a message, and the buffer is copied, not shared." loading="lazy" >}}
 
@@ -412,7 +412,7 @@ We must design our object so that it takes into account the messages that its en
 - **On the object's side:** it must catch the `SIGTERM` signal, finish its current tasks cleanly, flush buffers to disk, close connections and free resources.
 - **On the environment's side:** it must give the object reasonable time to finish, before it uses force.
 
-And most importantly: the object must be designed so that even **sudden death** (a `SIGKILL`, the OOM killer (the kernel kills a process when memory runs out), or a power loss) does not break the balance of the whole system. Atomic operations, idempotency (the same request done twice gives the same result), and WAL journals (write-ahead logs) are all ways to guarantee that a black box leaves no "dirt" behind that would break the balance of the environment.
+And most importantly: the object must be designed so that even **sudden death** (a `SIGKILL`, the OOM killer (the kernel kills a process when memory runs out), or a power loss) does not break the balance of the whole system. Atomic operations, idempotency (the same request done twice gives the same result), and WAL journals (write-ahead logs) are all ways to guarantee that a black box leaves no corrupted state behind that would break the balance of the environment.
 
 This is pure cybernetics. The balance (homeostasis) of the system is kept not because every object knows everything, but because every object **respects the contract** with its environment and is designed with the assumption that it can be stopped at any moment.
 
@@ -533,7 +533,7 @@ Second, there is **the problem of specifications and verification (Spec-Driven D
 
 By the way, Spec-Driven Development will also get a separate article in this series, with a new SDD methodology based on the MOBBLOC principles.
 
-Third, the **MOBBLOC** principles give a universal foundation for building large systems, and this foundation is equally clear to everyone in the process: system analysts, managers and developers. Unlike the fine details of virtual method tables or inheritance hierarchies, these three rules are very simple. Any person can learn them easily, and the whole team starts to speak the same language. And when you write a technical requirement, this common language becomes a direct bridge to **artificial intelligence**: the business and the analysts describe the borders of black boxes and the flows of messages in clear terms, and the AI gets a specification with only one meaning. From it, the AI can safely generate code, and we can check that code.
+Third, the **MOBBLOC** principles give a universal foundation for building large systems, and this foundation is equally clear to everyone in the process: system analysts, managers and developers. Unlike the fine details of virtual method tables or inheritance hierarchies, these three rules are very simple. Any person can learn them easily, and the whole team starts to speak the same language. And when you write a technical spec, this common language becomes a direct bridge to **artificial intelligence**: the business and the analysts describe the borders of black boxes and the flows of messages in clear terms, and the AI gets a specification with only one meaning. From it, the AI can safely generate code, and we can check that code.
 
 In the next section we will see how the MOBBLOC principles can be formalised.
 
@@ -773,7 +773,7 @@ By the MOBBLOC principles, it does not matter at all which paradigm is used *ins
 
 Only three things matter: the state does not leak out (including through mutable references in payloads), the message protocol is followed, and the law of compatibility with other objects and with the environment is satisfied.
 
-From this we get one practical property: a system designed by MOBBLOC naturally allows **many paradigms** inside its black boxes. In one and the same application (or even inside one process), black boxes written in completely different paradigms and styles can live together calmly:
+From this we get one practical property: a system designed by MOBBLOC naturally allows **many paradigms** inside its black boxes. In one and the same application (or even inside one process), black boxes written in completely different paradigms and styles can work side by side without friction:
 
 ```text
 +----------------------------+     Message      +----------------------------+
@@ -840,7 +840,7 @@ Any theory is dangerous if you apply it without a sense of measure. The Law of C
 
 The first extreme is **too little variety (Underengineering)**. Here the architect saves effort on the protocol and on handling states: "This is a simple script, let us make one `is_ok` flag and one common `catch (Exception)`." The code becomes brittle, like a cast-iron rail. As soon as the business requirements grow, or an external API starts to return a new type of error, the whole system falls apart. The reason: the variety of its reactions is smaller than the variety of real distinguishable situations.
 
-The second extreme is **too much variety (Overengineering)**. After reading popular books about OOP and patterns, a developer starts to build spaceships for the future: dozens of abstract factories, interfaces with a single implementation, universal event buses and mapping layers, where one simple function would be enough. They add reactions for every hypothetical scenario that may never happen, and they inflate the protocol classes that the domain never produces. Formally, the law of compatibility does not forbid this: it sets the lower bound of variety, and the upper bound is a question of engineering judgement.
+The second extreme is **too much variety (Overengineering)**. After reading popular books about OOP and patterns, a developer starts to over-engineer for an imaginary future: dozens of abstract factories, interfaces with a single implementation, universal event buses and mapping layers, where one simple function would be enough. They add reactions for every hypothetical scenario that may never happen, and they inflate the protocol classes that the domain never produces. Formally, the law of compatibility does not forbid this: it sets the lower bound of variety, and the upper bound is a question of engineering judgement.
 
 Where is the mistake? In the fact that a large number of abstractions sharply increases the complexity of managing *the code base itself*. The team starts to spend 80% of its time pushing one new field through seven layers of wrappers. The balance is this: the variety of your system must match the **real, not imagined** variety of the tasks of the domain and the environment.
 
@@ -887,7 +887,7 @@ For engineers who want to apply this approach in practice, or to use it as a bas
 1. **Kuhn, T. S.** (1962). *The Structure of Scientific Revolutions*. University of Chicago Press. [Wikipedia](https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions) | [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/thomas-kuhn/)
 2. **Wiener, N.** (1948). *Cybernetics: Or Control and Communication in the Animal and the Machine*. MIT Press. [MIT Press Open Access](https://direct.mit.edu/books/oa-monograph/4581/Cybernetics-or-Control-and-Communication-in-the)
 3. **Ashby, W. R.** (1956). *An Introduction to Cybernetics*. Chapman & Hall, London. [The W. Ross Ashby Digital Archive (PDF)](https://ashby.info/Ashby-Introduction-to-Cybernetics.pdf)
-4. **Kay, A.** (2003). *Dr. Alan Kay on the Meaning of "Object-Oriented Programming"*. Email exchange / notes on messaging and biological cells. [Alan Kay Notes](https://archive.rickardlindberg.me/writing/alan-kay-notes/)
+4. **Kay, A.** (1998). *Dr. Alan Kay on the Meaning of "Object-Oriented Programming"*. Email exchange / notes on messaging and biological cells. [Alan Kay Notes](https://archive.rickardlindberg.me/writing/alan-kay-notes/)
 5. **Gamma, E., Helm, R., Johnson, R., & Vlissides, J.** (1994). *Design Patterns: Elements of Reusable Object-Oriented Software*. Addison-Wesley Professional. [Wikipedia](https://en.wikipedia.org/wiki/Design_Patterns)
 6. **Armstrong, J.** (2009). Interview in *Coders at Work* (by Peter Seibel) — on object-oriented state and the "gorilla holding a banana" problem. [John D. Cook's analysis](https://www.johndcook.com/blog/2011-07-19/you-wanted-banana/)
 7. **Ashby, W. R.** (1958). *Requisite Variety and Its Implications for the Control of Complex Systems*. Cybernetica, 1(2), 83–99. — the full formulation of the law of requisite variety.
