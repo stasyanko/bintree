@@ -477,29 +477,65 @@ FOUNDATION (scientific basis and paradigm)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
 
-If we look at the level of mechanisms more widely than the usual Java or C++ textbooks do, we see that every **MOBBLOC** principle stands on a rich set of concrete tools:
+Once we separate principles (what must hold at the boundary) from mechanisms (how a particular language or runtime implements it), both the old "four pillars" of OOP and modern architectural tools fall neatly into place. Looking beyond standard Java or C++ textbooks, each MOBBLOC principle can be implemented using a concrete set of tools.
 
-- **Mechanisms of principle M (Messaging):** besides polymorphism through virtual method tables (`vtable`), these are **interfaces in Go** (with structural typing and no explicit `implements`), **traits in Rust**, **duck typing**, **channels (`chan`) and actor mailboxes** (Erlang/Elixir), the **Observer / Pub-Sub pattern**, and also **system calls (`syscalls`)**, **gRPC** and **message brokers (Kafka, NATS, RabbitMQ)**, and the CQS/CQRS pattern.
+**Mechanisms for Messaging (M)**
 
-- **Mechanisms of principle OBB (Black Boxes):** besides classic `private` fields, these are **opaque pointers** (the Pimpl idiom in C/C++), **module privacy** (`pub(crate)` in Rust, unexported identifiers in Go packages), **closures** that hide state inside the lexical environment of a function, **immutable structures and defensive copies** (passing by value), and at the system level, **OS process isolation and containers**. **Inheritance** lives here too, next to **composition** and **delegation**. They are also mechanisms for the internal structure of a black box.
+{{< figure
+  src="images/17-messaging-mechanisms.webp"
+  alt="Hand-drawn sketch of two black-box cubes exchanging a blue message arrow, fed by five routing mechanisms: Polymorphism, Dynamic Dispatch, HTTP / gRPC Routing, Actor Mailboxes, and Kafka / RabbitMQ."
+  caption="Mechanisms that implement Messaging (M) range from polymorphism and dynamic dispatch to HTTP/gRPC routing, actor mailboxes, and message brokers."
+>}}
 
-- **Mechanisms of principle LOC (Law of Compatibility):** these include **algebraic data types (ADT / `enum` / `Result`)**, which force you at compile time to handle every possible answer, **contract schemas** (Protobuf, OpenAPI, JSON Schema), and tools for compatibility with the environment: **OS signal handlers (`SIGTERM`)**, **timeouts**, **rate limiters** and **circuit breakers**.
+The Messaging principle can be implemented using **polymorphism, runtime dispatch, network routing, and asynchronous queues**—any mechanism that delivers a passive message to a recipient without exposing its internals. 
 
-### Reading the "four pillars" again
+**Polymorphism** belongs here rather than among "abstract theory": it lets a sender fire the same message at different black boxes without knowing which concrete implementation will handle it.
 
-If we look at the old four pillars through the lens of MOBBLOC, all the confusion disappears at once:
+In code, that routing is carried out by **dynamic dispatch** (Java, C++) or **duck typing** (Python), which pick the target method at runtime based on the receiver. Across process and network boundaries, the exact same role is played by **URL and RPC routing** in HTTP gateways and gRPC (directing a request payload to the right service), **actor mailboxes** in Erlang or Akka (queuing incoming messages for each isolated actor), and **message brokers** like Kafka or RabbitMQ (decoupling sender and receiver in time).
 
-* **Abstraction and Encapsulation** are not two different "pillars". They are two sides of the **OBB principle (Black Boxes)**. Abstraction defines the outer boundary of the box: which stimuli it accepts and what it promises at the output. Encapsulation physically protects its internal state from direct interference from outside.
-* **Polymorphism** is not the magic of virtual method tables. It is a concrete **mechanism that implements the Messaging principle**. It lets the sender send the same message to different black boxes without knowing their internal structure. This can be dynamic dispatch in Java, interfaces in Go, traits in Rust, or URL routing in an HTTP gateway.
-* **Inheritance** is not a fundamental principle of OOP at all. It is only **one particular tool** for building the insides of a black box and reusing code. Inside, a black box can be built on classic inheritance, on composition, on higher-order functions, or on a state machine. The outside world does not care.
+**Mechanisms for Objects are Black Boxes (OBB)**
 
-When a paradigm is built on clear goals (creating complex systems) and scientific principles (cybernetics), and not on particular engineering mechanisms, the endless debates about "is Go or Rust really OOP" disappear.
+{{< figure
+  src="images/101-obb-mechanisms.webp"
+  alt="Sketch of a thick-walled black cube with nested boxes inside, wired to six isolation and composition mechanisms: Abstraction & Encapsulation, Composition & Delegation, Inheritance (internal), Private / Closures, Immutable Values, and Processes / Containers."
+  caption="Objects are Black Boxes (OBB) relies on abstraction, encapsulation, composition, delegation, visibility scopes, immutable values, and process isolation—with inheritance as an internal option."
+>}}
 
-{{< figure src="images/17-four-pillars-reframe.webp" width="1600" height="900" alt="Four old columns on the left, three blue foundation plates labelled M, OBB and LOC on the right, with arrows between them." caption="The four pillars move down to the level of mechanisms; three principles take the foundation." loading="lazy" >}}
+The OBB principle is implemented through **abstraction, encapsulation, inheritance, composition, delegation, and isolation boundaries ranging from lexical scope to containers** — anything that defines, builds, or protects a box's wall. **Abstraction** and **encapsulation** are not two separate pillars, but two sides of that boundary: abstraction specifies what stimuli a box accepts and what it promises at the output, while encapsulation physically prevents outside code from reaching in and mutating its state.
 
-> If a language has a way to create black boxes that start their behaviour through message passing, then that language is object-oriented.
+Inside the wall, **inheritance** is merely one optional mechanism for constructing a box's internals and reusing code, no more fundamental than higher-order functions or a state machine. 
 
-A whole article in this series will be about the types of OOP based on the MOBBLOC principles. A small spoiler: even C is object-oriented.
+**Composition** and **delegation**, by contrast, are how you scale black boxes cleanly: a parent box holds opaque handles to smaller inner boxes and delegates work to them without leaking their state to the caller. 
+
+Across different scales, that same wall is enforced by **visibility modifiers** (`private`, package-private) and **module boundaries** that hide internal fields, **closures** that trap state inside a function scope, **immutable value types** that prevent callers from aliasing internal data, and hard runtime boundaries such as **OS processes, containers, and microservices** that isolate memory completely.
+
+**Mechanisms for Law of Compatibility (LOC)**
+
+{{< figure
+  src="images/102-loc-mechanisms.webp"
+  alt="Drawing of an incoming blue arrow meeting a protective shield at a black box's boundary, backed by Contracts & LSP, Types & Result, OpenAPI / Protobuf, Boundary Validation, Timeouts & Retries, and Graceful Shutdown."
+  caption="To satisfy the Law of Compatibility (LOC), systems use Design by Contract, LSP, static types, interface schemas, boundary validation, timeouts, retries, and graceful shutdown."
+>}}
+
+The LOC principle can be implemented via **Design by Contract, LSP, type systems, schemas, boundary validation, and runtime resilience mechanisms**—everything that guarantees a box has a planned response for valid inputs, invalid inputs, and environmental failures. 
+
+**Design by Contract** (preconditions, postconditions, and invariants) formalises what the box expects at the door and what it promises in return, while the **Liskov Substitution Principle (LSP)** ensures compatibility whenever one box is swapped for another—whether a subclass, an interface implementation, or a replacement microservice—without breaking callers.
+
+At build and boundary time, **static type systems** and **algebraic data types** (like `Result` or sealed outcome types) force failure cases to be handled explicitly, **interface schemas** (OpenAPI, Protobuf, JSON Schema) lock down the wire format, and **boundary validation** turns away malformed stimuli before they touch internal state. At runtime, environmental disturbances are absorbed by resilience tools: **timeouts** and **circuit breakers** keep a slow dependency from hanging the box, **bounded retries** and **dead-letter queues** handle transient failures without losing messages, and **graceful shutdown** (`SIGTERM` handling) lets the box finish in-flight work cleanly instead of corrupting state when stopped.
+
+Of course, this list is far from exhaustive. The tools above are merely the most obvious examples that immediately come to mind across mainstream languages and distributed systems. 
+
+In practice, there can be as many mechanisms as engineers invent — new type-system features, isolation primitives, transport protocols, or runtime guards.
+
+When a paradigm is built on clear goals and scientific principles (cybernetics) rather than a fixed checklist of language features, the endless debates about whether Go, Rust, or distributed actor systems are "really OOP" disappear.
+
+They simply use different mechanisms to satisfy the same universal laws.
+
+The definition becomes that simple:
+
+> If a language has a way to create black boxes whose behaviour is invoked through message passing only, then that language is object-oriented.
+
+A whole article in this series will be dedicated to the types of OOP based on the MOBBLOC principles, including OOP in C.
 
 ### Is this Alan Kay's OOP?
 
