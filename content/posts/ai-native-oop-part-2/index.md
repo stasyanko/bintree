@@ -547,6 +547,12 @@ Partly, but not exactly. MOBBLOC grows out of Kay's ideas and formalises them wi
 - **Classes and inheritance are not in the center.** For Kay, "the big idea is messaging". We do the same when we move classes and inheritance down to the level of mechanisms.
 - **Any scale.** Kay's idea that an object can be a whole computer on a network is the direct ancestor of our micro, macro and mega levels.
 
+{{< figure
+  src="images/26-alan-kay-messaging.webp"
+  alt="Two shaded cubes on graph paper connected by a long blue arrow, with the quote \"The big idea is 'messaging'\" — Alan Kay, 1998 below."
+  caption="Alan Kay's original focus was never on the insides of the boxes—it was on the messaging between them."
+>}}
+
 **Where we differ:**
 
 - **Not everything is an object.** In Smalltalk everything is an object: numbers, strings, even `true` and `false`. The OCM model rejects this on purpose: active black boxes (objects) are separated from passive white boxes (components and messages).
