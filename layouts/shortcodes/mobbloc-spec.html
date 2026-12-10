@@ -1,0 +1,3 @@
+{{- $raw := readFile "external/mobbloc-spec/README.md" -}}
+{{- $body := replaceRE `(?s)^# The MOBBLOC Specification.*?!\[MOBBLOC Logo\]\([^\)]+\)\s*` "" $raw -}}
+{{- $body | markdownify -}}

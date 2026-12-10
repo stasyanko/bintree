@@ -925,8 +925,8 @@ For engineers who want to apply this approach in practice, or to use it as a bas
 
 {{< figure src="images/25-spec-to-code.webp" width="1600" height="900" alt="Two sheets on graph paper: a box-and-message diagram, a blue arrow, and a sheet with a handwritten code skeleton." caption="The drawing is the specification. The code is what the machine writes from it." loading="lazy" >}}
 
-<!-- TODO before publication: insert the real URL of the MOBBLOC specification. -->
-> You can read the specification here: `[Link to the MOBBLOC Specification]`
+> You can read the specification here: **[The MOBBLOC Specification]({{< relref "/mobbloc/" >}})** (also available on [GitHub](https://github.com/stasyanko/mobbloc-spec)).
+
 
 ### What this article did (short summary)
 

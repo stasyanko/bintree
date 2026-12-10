@@ -121,10 +121,10 @@ params:
     keys: ["title", "permalink", "summary", "content"]
 menu:
   main:
-    - identifier: categories
-      name: categories
-      url: /categories/
-      weight: 10
+    - identifier: mobbloc
+      name: MOBBLOC Spec
+      url: /mobbloc/
+      weight: 40
     - identifier: tags
       name: tags
       url: /tags/
