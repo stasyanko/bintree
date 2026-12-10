@@ -146,6 +146,7 @@ markup:
             - ['$$', '$$']
           inline:
             - ['\(', '\)']
+            - ['$', '$']
   highlight:
     noClasses: false
     # anchorLineNos: true
