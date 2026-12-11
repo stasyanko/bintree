@@ -1,3 +1,4 @@
-{{- $raw := readFile "external/mobbloc-spec/README.md" -}}
-{{- $body := replaceRE `(?s)^# The MOBBLOC Specification.*?!\[MOBBLOC Logo\]\([^\)]+\)\s*` "" $raw -}}
-{{- $body | markdownify -}}
+{{- $raw := readFile "external/mobbloc-spec/SPEC.md" -}}
+{{- $body := replaceRE `(?m)^# The MOBBLOC Specification[^\n]*\n+` "" $raw -}}
+{{- $body = replaceRE `(?m)^!\[MOBBLOC Logo\]\([^\)]+\)\n+` "" $body -}}
+{{- $body | $.Page.RenderString -}}
